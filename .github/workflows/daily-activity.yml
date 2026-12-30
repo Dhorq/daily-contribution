@@ -18,8 +18,8 @@ jobs:
 
       - name: Configure Git
         run: |
-          git config user.name "Daily Activity Bot"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "Dhorq"
+          git config user.email "ridhorifqy34@gmail.com"
 
       - name: Update Activity Log
         run: |

@@ -2,7 +2,8 @@ name: Daily Activity Bot
 
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "37 8 * * *"
+      timezone: "Asia/Jakarta"
   workflow_dispatch:
 
 permissions:
@@ -28,5 +29,11 @@ jobs:
       - name: Commit Changes
         run: |
           git add activity.log
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+
           git commit -m "chore: automated daily maintenance"
-          git push origin main
+          git push origin "HEAD:${GITHUB_REF_NAME}"
